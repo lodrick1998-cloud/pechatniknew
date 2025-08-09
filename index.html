@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PECHATNIK — DTF‑печать и расходные материалы</title>
+  <style>
+    :root{--bg:#fff;--fg:#111;--muted:#666;--line:#e6e6e6;--accent:#000;}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial}
+    .container{max-width:1120px;margin:0 auto;padding:0 16px}
+    header{position:sticky;top:0;background:#ffffffcc;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
+    .row{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700}
+    nav a{color:var(--fg);text-decoration:none;margin:0 10px}
+    nav a:hover{opacity:.7}
+    .btn{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:10px;border:1px solid var(--fg);background:var(--fg);color:#fff;text-decoration:none;cursor:pointer}
+    .btn.outline{background:transparent;color:var(--fg)}
+    .hero{padding:48px 0}
+    .grid{display:grid;gap:24px}
+    @media(min-width:900px){.grid-2{grid-template-columns:1fr 1fr} .grid-3{grid-template-columns:repeat(3,1fr)} .grid-4{grid-template-columns:repeat(4,1fr)}}
+    .card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+    .card .p{padding:16px}
+    .muted{color:var(--muted);font-size:14px}
+    .section{padding:48px 0}
+    .section.alt{background:#fafafa;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .title{font-size:28px;font-weight:800;margin:0 0 12px}
+    .input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .price-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}
+    .price-row:last-child{border-bottom:0}
+    .pill{display:inline-block;font-size:12px;padding:4px 8px;border-radius:999px;background:#000;color:#fff}
+    .sum{border-radius:12px;background:#f2f2f2;padding:12px}
+    footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--muted);font-size:12px}
+    .placeholder{display:grid;place-items:center;aspect-ratio:16/9;background:#f2f2f2;color:#999;border-radius:16px}
+    .catalog-img{width:100%;height:160px;object-fit:cover;background:#eee}
+    .note{font-size:12px;color:#777}
+    .switch{display:inline-flex;gap:8px;align-items:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container row">
+      <div class="brand">
+        <div class="logo">🖨️</div>
+        <div>
+          <div style="font-weight:900;letter-spacing:.06em">PECHATNIK</div>
+          <div class="muted" style="text-transform:uppercase;letter-spacing:.12em">DTF‑печать и расходники</div>
+        </div>
+      </div>
+      <nav class="hide-sm">
+        <a href="#calc">Калькулятор</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#price">Прайс</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="btn" href="#order">Позвонить</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container grid grid-2">
+        <div>
+          <h1 class="title" style="font-size:36px">DTF‑печать для вашего бренда + расходные материалы</h1>
+          <p class="muted">Быстро считаем стоимость, печатаем ярко и стойко. Ширина печати — до <b id="maxw">31</b> см.</p>
+          <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn" href="#calc">Рассчитать печать</a>
+            <a class="btn outline" href="#catalog">Купить расходку</a>
+          </div>
+          <ul class="muted" style="margin-top:16px">
+            <li>Стойкие цвета и чёткий белый</li>
+            <li>Быстрый просчёт и заказ онлайн</li>
+            <li>Доставка по России</li>
+          </ul>
+        </div>
+        <div class="placeholder">Добавьте фото работ</div>
+      </div>
+    </section>
+
+    <section id="calc" class="section alt">
+      <div class="container">
+        <div class="card">
+          <div class="p">
+            <h2 class="title" style="font-size:22px">Калькулятор стоимости печати</h2>
+            <div class="grid grid-2">
+              <div class="grid" style="gap:12px">
+                <div class="row2">
+                  <label>Ширина, см (до 31)<br><input id="w" type="number" step="0.1" min="1" value="20" class="input"></label>
+                  <label>Высота, см<br><input id="h" type="number" step="0.1" min="1" value="20" class="input"></label>
+                </div>
+                <div id="widthWarn" class="note" style="color:#c00;display:none">Макс. ширина 31 см. Уменьшите ширину или поверните макет.</div>
+                <div class="row2">
+                  <label>Тираж, шт<br><input id="qty" type="number" min="1" value="1" class="input"></label>
+                  <label>Цена за см², ₽ <span class="pill" id="modeLbl">авто</span><br>
+                    <div class="row2">
+                      <input id="ppcm2" type="number" step="0.001" class="input" disabled>
+                      <button id="toggleMode" class="btn outline" type="button">Авто/Ручной</button>
+                    </div>
+                    <div class="note">Авто: берём цену за метр и переводим в ₽/см² (1 м при ширине 31 см = 3100 см²).</div>
+                  </label>
+                </div>
+                <div class="sum">
+                  <div>Площадь 1 макета: <b id="areaOne"></b> см²</div>
+                  <div>Всего площадь: <b id="areaTotal"></b> см² (~<span id="meters"></span> м)</div>
+                  <div id="autoInfo" class="note"></div>
+                  <div>Нанесение: <b id="applyTier"></b></div>
+                  <div>Печать за 1 шт: <b id="printOne"></b> ₽</div>
+                  <div>Печать всего: <b id="printTotal"></b> ₽</div>
+                  <div>Нанесение всего: <b id="applyTotal"></b> ₽</div>
+                  <div style="margin-top:8px;padding-top:8px;border-top:1px solid #ddd;font-size:18px">Итого к оплате: <b id="grand"></b> ₽</div>
+                </div>
+                <a class="btn" href="#order">Оформить заявку</a>
+              </div>
+              <div class="grid" style="gap:12px">
+                <div class="card"><div class="p muted">Укажите размеры печати (см). Калькулятор считает: ширина × высота × цена за см². Максимальная ширина — 31 см. Цена за см² выбирается по прайсу (₽/м) и преобразуется в ₽/см²; нанесение — по тиражу.</div></div>
+                <div class="note">* При сложных макетах (сплошные заливки, повышенный белый) возможна корректировка.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="section">
+      <div class="container">
+        <h2 class="title">Каталог расходных материалов</h2>
+        <div class="grid grid-4">
+          <div class="card"><img class="catalog-img" alt="" src="" /><div class="p"><b>Плёнка DTF 33 см</b><div class="muted">Матовая, антистатик. Ширина 33 см.</div><div style="margin-top:8px;font-weight:700">4 095 ₽</div><a class="btn outline" style="margin-top:10px">В корзину</a></div></div>
+          <div class="card"><img class="catalog-img" alt="" src="" /><div class="p"><b>Клей‑порошок TPU</b><div class="muted">Горячеплавкий, высокая адгезия.</div><div style="margin-top:8px;font-weight:700">1 080 ₽</div><a class="btn outline" style="margin-top:10px">В корзину</a></div></div>
+          <div class="card"><img class="catalog-img" alt="" src="" /><div class="p"><b>Чернила DTF CMYK+W</b><div class="muted">Пигментные чернила для DTF.</div><div style="margin-top:8px;font-weight:700">2 875 ₽</div><a class="btn outline" style="margin-top:10px">В корзину</a></div></div>
+          <div class="card"><img class="catalog-img" alt="" src="" /><div class="p"><b>Футболка базовая</b><div class="muted">Хлопок, под нанесение. Размерный ряд.</div><div style="margin-top:8px;font-weight:700">450 ₽</div><a class="btn outline" style="margin-top:10px">В корзину</a></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="price" class="section alt">
+      <div class="container grid grid-2">
+        <div class="card"><div class="p">
+          <h3 class="title" style="font-size:18px">Нанесение (за 1 шт)</h3>
+          <div class="price-row"><span>1–20</span><b>50 ₽</b></div>
+          <div class="price-row"><span>21–50</span><b>40 ₽</b></div>
+          <div class="price-row"><span>51–100</span><b>30 ₽</b></div>
+          <div class="price-row"><span>101–250</span><b>25 ₽</b></div>
+          <div class="price-row"><span>251–500</span><b>20 ₽</b></div>
+          <div class="price-row"><span>от 1000</span><b>10 ₽</b></div>
+        </div></div>
+        <div class="card"><div class="p">
+          <h3 class="title" style="font-size:18px">Печать (стоимость 1 принта при текущих размерах)</h3>
+          <div class="price-row"><span>1–10 м (600 ₽/м)</span><b id="p600"></b></div>
+          <div class="price-row"><span>15–25 м (500 ₽/м)</span><b id="p500"></b></div>
+          <div class="price-row"><span>30–50 м (400 ₽/м)</span><b id="p400"></b></div>
+          <div class="price-row"><span>от 50 м (350 ₽/м)</span><b id="p350"></b></div>
+          <div class="note" style="margin-top:8px">Сумма пересчитывается от введённого размера в калькуляторе выше.</div>
+        </div></div>
+      </div>
+    </section>
+
+    <section id="reviews" class="section">
+      <div class="container grid grid-3">
+        <div class="card"><div class="p"><b>Мария</b><div class="muted">★★★★★</div><div>Заказ пришёл быстро, печать яркая, переносится отлично!</div></div></div>
+        <div class="card"><div class="p"><b>Андрей</b><div class="muted">★★★★★</div><div>Калькулятор удобный, сразу понял стоимость. Рекомендую.</div></div></div>
+        <div class="card"><div class="p"><b>Ирина</b><div class="muted">★★★★☆</div><div>Хорошие цены на расходку, будем брать ещё.</div></div></div>
+      </div>
+    </section>
+
+    <section id="order" class="section alt">
+      <div class="container" style="max-width:720px">
+        <div class="card"><div class="p">
+          <h3 class="title" style="font-size:22px">Оставить заявку</h3>
+          <div class="row2">
+            <input class="input" placeholder="Ваше имя">
+            <input class="input" placeholder="Телефон">
+          </div>
+          <input class="input" placeholder="Email (по желанию)" style="margin-top:12px">
+          <textarea class="input" placeholder="Кратко опишите заказ: размеры, количество, ткань" rows="4" style="margin-top:12px"></textarea>
+          <button class="btn" style="width:100%;margin-top:12px">Отправить заявку</button>
+          <div class="note" style="text-align:center;margin-top:6px">Онлайн‑оплата появится после подтверждения заказа менеджером.</div>
+        </div></div>
+      </div>
+    </section>
+
+    <section id="contacts" class="section">
+      <div class="container grid grid-2">
+        <div>
+          <h2 class="title">Контакты</h2>
+          <p class="muted">Звоните или пишите — ответим в течение дня.</p>
+          <div style="margin-top:8px">
+            <div>📞 +7 (915) 845‑98‑94</div>
+            <div>✉️ hello@pechatnik.ru</div>
+          </div>
+        </div>
+        <div class="card"><div class="p muted">Здесь будет карта и кнопки WhatsApp/Instagram. При интеграции добавим трекинг (Метрика/Pixel).</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> PECHATNIK. Все права защищены.</footer>
+
+  <script>
+    // === Конфиги ===
+    const MAX_WIDTH_CM = 31;
+    const APPLY_TIERS = [
+      { minQty: 1000, price: 10 },
+      { minQty: 251, price: 20 },
+      { minQty: 101, price: 25 },
+      { minQty: 51, price: 30 },
+      { minQty: 21, price: 40 },
+      { minQty: 1, price: 50 },
+    ];
+    const PRINT_METERS_TIERS = [
+      { minM: 50, rubPerM: 350 },
+      { minM: 30, rubPerM: 400 },
+      { minM: 15, rubPerM: 500 },
+      { minM: 0, rubPerM: 600 },
+    ];
+
+    // === DOM ===
+    const el = (id)=>document.getElementById(id);
+    const w = el('w'), h = el('h'), qty = el('qty'), ppcm2 = el('ppcm2');
+    const areaOne = el('areaOne'), areaTotal = el('areaTotal'), meters = el('meters');
+    const printOne = el('printOne'), printTotal = el('printTotal'), applyTier = el('applyTier'), applyTotal = el('applyTotal'), grand = el('grand');
+    const p600 = el('p600'), p500 = el('p500'), p400 = el('p400'), p350 = el('p350');
+    const widthWarn = el('widthWarn'), toggleMode = el('toggleMode'), modeLbl = el('modeLbl'), autoInfo = el('autoInfo');
+
+    let useAuto = true;
+    let manualVal = 8.85; // ₽/см² — значение по умолчанию в ручном режиме
+
+    const perCm2FromRubPerMeter = (rubPerM)=> rubPerM / (MAX_WIDTH_CM * 100);
+    const pickPrintTier = (metersTotal)=> PRINT_METERS_TIERS.find(t => metersTotal >= t.minM) || PRINT_METERS_TIERS[PRINT_METERS_TIERS.length-1];
+    const pickApplyTier = (q)=> APPLY_TIERS.find(t => q >= t.minQty) || APPLY_TIERS[APPLY_TIERS.length-1];
+
+    const fmt = (n)=> Number(n).toLocaleString('ru-RU');
+
+    function recalc(){
+      const W = Math.max(0, Number(w.value)||0);
+      const H = Math.max(0, Number(h.value)||0);
+      const Q = Math.max(1, Number(qty.value)||1);
+
+      widthWarn.style.display = W > MAX_WIDTH_CM ? 'block':'none';
+
+      // Площади и метры
+      const a1 = Math.round(W * H * 100)/100;
+      const aT = a1 * Q;
+      const m = aT / (MAX_WIDTH_CM*100);
+
+      // Тир печати и цена/см²
+      const tier = pickPrintTier(m);
+      const autoPrice = perCm2FromRubPerMeter(tier.rubPerM);
+      const pricePer = useAuto ? autoPrice : Math.max(0, Number(ppcm2.value)||0);
+
+      // Стоимость печати
+      const printOneVal = Math.round(a1 * pricePer);
+      const printTotalVal = Math.round(aT * pricePer);
+
+      // Нанесение
+      const at = pickApplyTier(Q);
+      const applyTotalVal = at.price * Q;
+
+      // Итого
+      const grandVal = printTotalVal + applyTotalVal;
+
+      // Заполнение DOM
+      ppcm2.value = (useAuto ? autoPrice : ppcm2.value || manualVal).toFixed(3);
+      areaOne.textContent = fmt(a1);
+      areaTotal.textContent = fmt(Math.round(aT));
+      meters.textContent = m.toFixed(2);
+      autoInfo.textContent = useAuto ? `Тир печати: ${tier.rubPerM} ₽/м ⇒ ${(autoPrice).toFixed(3)} ₽/см²` : '';
+      applyTier.textContent = `${at.price} ₽/шт по тиражу`;
+      printOne.textContent = fmt(printOneVal);
+      printTotal.textContent = fmt(printTotalVal);
+      applyTotal.textContent = fmt(applyTotalVal);
+      grand.textContent = fmt(grandVal);
+
+      // Прайс-таблица (стоимость 1 принта при текущих размерах)
+      p600.textContent = fmt(Math.round(a1 * perCm2FromRubPerMeter(600)));
+      p500.textContent = fmt(Math.round(a1 * perCm2FromRubPerMeter(500)));
+      p400.textContent = fmt(Math.round(a1 * perCm2FromRubPerMeter(400)));
+      p350.textContent = fmt(Math.round(a1 * perCm2FromRubPerMeter(350)));
+    }
+
+    toggleMode.addEventListener('click', ()=>{
+      useAuto = !useAuto;
+      modeLbl.textContent = useAuto ? 'авто' : 'ручной';
+      ppcm2.disabled = useAuto;
+      if(!useAuto){
+        // переходим в ручной режим — запоминаем текущую авто-цену как старт
+        manualVal = Number(ppcm2.value)||manualVal;
+        ppcm2.value = manualVal.toFixed(3);
+      }
+      recalc();
+    });
+
+    ['input','change'].forEach(evt=>{
+      w.addEventListener(evt, recalc);
+      h.addEventListener(evt, recalc);
+      qty.addEventListener(evt, recalc);
+      ppcm2.addEventListener(evt, recalc);
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    recalc();
+  </script>
+</body>
+</html>
